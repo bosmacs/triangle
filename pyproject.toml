@@ -31,6 +31,16 @@ Repository = 'https://github.com/drufat/triangle'
 [tool.setuptools]
 include-package-data = false
 packages = ['triangle']
+ext-modules = [{
+    name = "triangle.core",
+    sources = ["c/triangle.c", "triangle/core.pyx"],
+    include-dirs = ["c"],
+    define-macros = [['VOID', 'void'],
+                     ['REAL', 'double'],
+                     ['NO_TIMER', '1'],
+                     ['TRILIBRARY', '1'],
+                     ['ANSI_DECLARATORS', '1']]
+}]
 
 [tool.setuptools.dynamic]
 version = { attr = 'triangle.version.__version__' }
